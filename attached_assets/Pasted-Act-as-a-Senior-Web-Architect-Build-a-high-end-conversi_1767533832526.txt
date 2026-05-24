@@ -1,0 +1,26 @@
+Act as a Senior Web Architect. Build a high-end, conversion-focused website for "Branderex." 
+
+### Core Identity & Trust Signals:
+- Established: Explicitly state "Powering Digital Excellence Since 2014."
+- Reputation: Highlight a "100% Client Satisfaction" track record. 
+- The Mission: "Functionality and Clarity. We build for algorithms; we design for people."
+
+### Design & Layout Priorities (The "Beautiful" Factor):
+- Visual Style: Use a "Bento Grid" layout (modular, clean, rounded containers). 
+- Aesthetic: Modern Tech-Noir. Palette: #09090b (Background), #17171a (Card backgrounds), #3b82f6 (Electric Blue accents).
+- Typography: Use "Cal Sans" or "Inter" for a custom, high-end feel.
+- Spacing: Implement generous whitespace (padding-y: 128px) so the site feels "expensive" and breathable.
+
+### Section Breakdown:
+1. Hero: Headline: "Structural Integrity. Algorithmic Performance." Subheadline: "Since 2014, Branderex has engineered high-performance digital ecosystems that satisfy both search engines and human users."
+2. The Branderex Ecosystem: 3-Pillar Bento Grid (Development, Hosting, Promotion). 
+   - Ensure the Promotion section mentions: "Native promotion through semantic hierarchy and keyword-driven architecture."
+3. About Us (The Philosophy): 
+   - "Our priorities: Functionality and Clarity. We care about algorithms! For native promotion, we believe structural integrity and keyword placement are paramount. We balance this with 'Information Comfort'—ensuring your clients understand your value and convert at high speed."
+4. Trust Bar: A sleek marquee or grid showing "Established 2014" and "100% Client Success Rate."
+5. Contact: A high-contrast, minimalist "Project Inquiry" form.
+
+### Algorithmic & Usability Specs:
+- Technical SEO: Use Semantic HTML5 tags. Ensure H1, H2, and H3 tags follow a logical keyword hierarchy.
+- UX: Mobile-first responsiveness, large touch targets, and ultra-fast load times.
+- Animations: Use Framer Motion for subtle "reveal" effects on scroll.
