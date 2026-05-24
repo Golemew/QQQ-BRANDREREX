@@ -351,15 +351,15 @@ function Solutions() {
           </p>
         </motion.div>
 
-        <motion.div 
-          initial="initial"
-          whileInView="animate"
-          viewport={{ once: true, amount: 0.1 }}
-          variants={{ initial: {}, animate: { transition: { staggerChildren: 0.05 } } }}
-          className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
-        >
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {pillars.map((pillar, index) => (
-            <motion.div key={pillar.title} variants={fadeInUp} transition={{ duration: 0.3 }}>
+            <motion.div
+              key={pillar.title}
+              initial={{ opacity: 0, y: 32 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.3, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
+            >
               <Card className={`p-8 h-full flex flex-col transition-all duration-300 relative overflow-hidden group cursor-default ${pillar.isPopular ? 'bg-white border-[4px] border-[#8b0000] shadow-2xl hover:shadow-2xl hover:-translate-y-1' : 'bg-white border-[3px] border-gray-400 shadow-lg hover:shadow-2xl hover:-translate-y-1 hover:border-[#8b0000]/40'}`} data-testid={`card-pillar-${index}`}>
                 {/* Top accent bar */}
                 <div className={`absolute top-0 left-0 right-0 h-[4px] bg-gradient-to-r from-[#8b0000] to-[#cc3333] ${pillar.isPopular ? '' : 'opacity-0 group-hover:opacity-100 transition-opacity duration-300'}`} />
@@ -416,7 +416,7 @@ function Solutions() {
               </Card>
             </motion.div>
           ))}
-        </motion.div>
+        </div>
 
 
         <motion.div
@@ -1295,17 +1295,14 @@ function PortfolioSection() {
           </p>
         </motion.div>
 
-        <motion.div
-          initial="initial"
-          whileInView="animate"
-          viewport={{ once: true, amount: 0.05 }}
-          variants={{ initial: {}, animate: { transition: { staggerChildren: 0.06 } } }}
-          className="grid grid-cols-1 sm:grid-cols-2 gap-6"
-        >
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           {works.map((work, index) => (
             <motion.div
               key={work.name}
-              variants={{ initial: { opacity: 0, y: 40, scale: 0.97 }, animate: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] } } }}
+              initial={{ opacity: 0, y: 40, scale: 0.97 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.35, delay: index * 0.07, ease: [0.22, 1, 0.36, 1] }}
             >
               <a
                 href={work.url}
@@ -1350,7 +1347,7 @@ function PortfolioSection() {
               </a>
             </motion.div>
           ))}
-        </motion.div>
+        </div>
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
