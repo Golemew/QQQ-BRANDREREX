@@ -265,16 +265,16 @@ export function CookieConsent() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 40 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed bottom-0 left-0 right-0 z-[200] border-t border-white/10 bg-gray-600/90 backdrop-blur-sm"
+            className="fixed bottom-0 left-0 right-0 z-[200] border-t border-white/10 bg-[#181818]/97 backdrop-blur-sm"
             data-testid="cookie-consent-banner"
           >
-            <div className="max-w-7xl mx-auto px-6 py-4 flex flex-col sm:flex-row items-center gap-4">
-              <p className="text-sm text-white/90 leading-relaxed flex-1">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2 sm:py-4 flex flex-row sm:flex-col md:flex-row items-center gap-2 sm:gap-4">
+              <p className="text-[11px] sm:text-sm text-white/70 leading-snug sm:leading-relaxed flex-1">
                 We use cookies to improve your experience, measure site performance, and support our marketing efforts.
                 By continuing to browse, you consent to our use of cookies in accordance with our{" "}
-                <span className="underline underline-offset-2 cursor-default text-white/70">Cookie Policy</span>.
+                <span className="underline underline-offset-2 cursor-default text-white/50">Cookie Policy</span>.
               </p>
-              <div className="flex items-center gap-2 shrink-0 flex-wrap justify-center sm:justify-end">
+              <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 flex-wrap justify-end sm:justify-end">
                 <Button
                   size="sm"
                   variant="ghost"

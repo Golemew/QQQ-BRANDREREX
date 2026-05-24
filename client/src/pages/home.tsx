@@ -354,12 +354,12 @@ function Solutions() {
         <motion.div 
           initial="initial"
           whileInView="animate"
-          viewport={{ once: true, amount: 0.2 }}
-          variants={stagger}
+          viewport={{ once: true, amount: 0.1 }}
+          variants={{ animate: { transition: { staggerChildren: 0.05 } } }}
           className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
         >
           {pillars.map((pillar, index) => (
-            <motion.div key={pillar.title} variants={fadeInUp}>
+            <motion.div key={pillar.title} variants={fadeInUp} transition={{ duration: 0.3 }}>
               <Card className={`p-8 h-full flex flex-col transition-all duration-300 relative overflow-hidden group cursor-default ${pillar.isPopular ? 'bg-white border-[4px] border-[#8b0000] shadow-2xl hover:shadow-2xl hover:-translate-y-1' : 'bg-white border-[3px] border-gray-400 shadow-lg hover:shadow-2xl hover:-translate-y-1 hover:border-[#8b0000]/40'}`} data-testid={`card-pillar-${index}`}>
                 {/* Top accent bar */}
                 <div className={`absolute top-0 left-0 right-0 h-[4px] bg-gradient-to-r from-[#8b0000] to-[#cc3333] ${pillar.isPopular ? '' : 'opacity-0 group-hover:opacity-100 transition-opacity duration-300'}`} />
@@ -797,19 +797,14 @@ function ContactForm() {
             </div>
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
+          <div>
             <Card className="overflow-hidden bg-card border-border shadow-lg" data-testid="card-booking">
               <div
                 id="cal-booking-inline"
                 style={{ width: "100%", height: "660px", overflow: "auto" }}
               />
             </Card>
-          </motion.div>
+          </div>
         </motion.div>
       </div>
     </section>
@@ -962,7 +957,7 @@ function AboutSection() {
               initial={{ opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2 }}
+              transition={{ duration: 0.3, delay: 0.1 }}
               className="relative"
             >
               <img
@@ -1063,7 +1058,7 @@ function MarketingSection() {
               transition={{ duration: 0.5, delay: 0.35 }}
               className="w-full sm:w-auto sm:flex-1 sm:max-w-[260px]"
             >
-              <a href="https://wa.me/18482366764" target="_blank" rel="noopener noreferrer" className="block" data-testid="card-marketing-inline-4" onClick={() => trackEvent("whatsapp_click", { location: "marketing_section" })}>
+              <a href="#contact" className="block" data-testid="card-marketing-inline-4" onClick={() => trackEvent("consultation_click", { location: "marketing_section" })}>
                 <div className="bg-[#8b0000]/40 border border-[#cc3333]/30 rounded-2xl px-5 py-4 backdrop-blur-sm cursor-pointer hover:bg-[#8b0000]/60 transition-colors">
                   <div className="flex items-center gap-3 mb-2">
                     <div className="w-8 h-8 bg-[#cc3333]/30 rounded-xl flex items-center justify-center flex-shrink-0">
@@ -1127,9 +1122,9 @@ function MarketingSection() {
             transition={{ duration: 0.5, delay: 0.6 }}
             className="mt-8"
           >
-            <a href="https://wa.me/18482366764" target="_blank" rel="noopener noreferrer" data-testid="button-plan-consultation" onClick={() => trackEvent("whatsapp_click", { location: "marketing_section_plan" })}>
+            <a href="#contact" data-testid="button-plan-consultation" onClick={() => trackEvent("consultation_click", { location: "marketing_section_plan" })}>
               <div className="inline-flex items-center gap-3 bg-[#8b0000]/40 border border-[#cc3333]/30 rounded-2xl px-6 py-4 cursor-pointer hover:bg-[#8b0000]/60 transition-colors">
-                <SiWhatsapp className="w-5 h-5 text-[#ff6666]" />
+                <Calendar className="w-5 h-5 text-[#ff6666]" />
                 <span className="text-white font-semibold text-sm">Get the Free Consultation</span>
                 <ArrowRight className="w-4 h-4 text-[#ff6666]" />
               </div>
@@ -1303,14 +1298,14 @@ function PortfolioSection() {
         <motion.div
           initial="initial"
           whileInView="animate"
-          viewport={{ once: true, amount: 0.15 }}
-          variants={{ animate: { transition: { staggerChildren: 0.12 } } }}
+          viewport={{ once: true, amount: 0.05 }}
+          variants={{ animate: { transition: { staggerChildren: 0.06 } } }}
           className="grid grid-cols-1 sm:grid-cols-2 gap-6"
         >
           {works.map((work, index) => (
             <motion.div
               key={work.name}
-              variants={{ initial: { opacity: 0, y: 30 }, animate: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } } }}
+              variants={{ initial: { opacity: 0, y: 40, scale: 0.97 }, animate: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] } } }}
             >
               <a
                 href={work.url}
@@ -1358,10 +1353,10 @@ function PortfolioSection() {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.6, delay: 0.15 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.35, delay: 0.08 }}
           className="mt-16 flex flex-col items-center gap-5 text-center"
         >
           <p className="text-white/40 text-xs tracking-[0.3em] uppercase font-semibold">
