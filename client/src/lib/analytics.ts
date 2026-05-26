@@ -10,6 +10,8 @@ declare global {
   }
 }
 
+let analyticsInitialized = false;
+
 function initGA4() {
   if (!GA4_ID) return;
   const script = document.createElement("script");
@@ -21,17 +23,12 @@ function initGA4() {
     window.dataLayer!.push(args);
   };
   window.gtag("js", new Date());
-  window.gtag("config", GA4_ID);
+  window.gtag("config", GA4_ID, { anonymize_ip: true });
 }
 
 function initFacebookPixel() {
   if (!FB_PIXEL_ID) return;
-  (function (
-    f: Window & typeof globalThis,
-    b: Document,
-    e: string,
-    v: string
-  ) {
+  (function (f: Window & typeof globalThis, b: Document, e: string, v: string) {
     if (f.fbq) return;
     const n = (f.fbq = function (...args: unknown[]) {
       if ((n as unknown as { callMethod?: (...a: unknown[]) => void }).callMethod) {
@@ -55,6 +52,8 @@ function initFacebookPixel() {
 }
 
 export function initAnalytics() {
+  if (analyticsInitialized) return;
+  analyticsInitialized = true;
   initGA4();
   initFacebookPixel();
 }

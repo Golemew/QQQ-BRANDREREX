@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Switch, Route } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
@@ -12,7 +13,8 @@ import ReviewsPage from "@/pages/reviews";
 import MarketingPage from "@/pages/marketing";
 import AboutPage from "@/pages/about";
 import { ChatWidget } from "@/components/chat-widget";
-import { CookieConsent, useConsentOnMount } from "@/components/cookie-consent";
+import { CookieConsent } from "@/components/cookie-consent";
+import { initAnalytics } from "@/lib/analytics";
 
 function Router() {
   return (
@@ -30,7 +32,7 @@ function Router() {
 }
 
 function AppInner() {
-  useConsentOnMount();
+  useEffect(() => { initAnalytics(); }, []);
   return (
     <>
       <Toaster />
