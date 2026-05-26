@@ -238,7 +238,7 @@ export function CookieConsent() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 30 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed bottom-0 left-0 right-0 z-[200] bg-[#111111]/98 border-t border-white/8 backdrop-blur-md"
+            className="fixed bottom-0 left-0 right-0 z-[200] bg-[#0d0d0d] sm:bg-[#111111]/98 border-t border-white/8 backdrop-blur-md"
             data-testid="cookie-consent-banner"
           >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-row items-center gap-3 sm:gap-6">
