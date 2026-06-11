@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { usePageMeta } from "@/hooks/use-page-meta";
 import { Shield, CheckCircle2, ArrowLeft, Award, Clock, Handshake, Star, Trophy, Medal } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -11,6 +12,12 @@ const fadeInUp = {
 };
 
 export default function Guarantee() {
+  usePageMeta(
+    "Our Guarantee | Quality, Revisions & Long-Term Support — Branderex",
+    "Branderex stands behind every project with unlimited revisions, post-launch support, and a commitment to work until you're 100% satisfied. No shortcuts, ever.",
+    "Branderex guarantee, web design satisfaction guarantee, agency promise, unlimited revisions, quality assurance"
+  );
+
   const guarantees = [
     {
       icon: Award,

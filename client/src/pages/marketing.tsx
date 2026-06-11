@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { usePageMeta } from "@/hooks/use-page-meta";
 import { ArrowRight, CheckCircle2, Zap, Target, BarChart3, Layers, Globe2, Sparkles, MessageCircle, TrendingUp, Star } from "lucide-react";
 import { SiMeta, SiGoogleads, SiOpenai, SiGooglemaps, SiTwilio } from "react-icons/si";
 import { Button } from "@/components/ui/button";
@@ -68,6 +69,12 @@ const growthPlanSteps = [
 ];
 
 export default function MarketingPage() {
+  usePageMeta(
+    "Marketing Services | Meta & Google Ads, SEO, Social Media — Branderex",
+    "Branderex marketing services: Meta & Google Ads management, content A/B testing, SEO, multi-platform campaigns, and free strategy consultation. Your growth is our mission.",
+    "Meta ads agency, Google ads management, Facebook ads, marketing strategy, ad campaigns, digital marketing services, Branderex marketing"
+  );
+
   return (
     <div className="min-h-screen bg-background">
       <section className="relative pt-32 pb-20 overflow-hidden">

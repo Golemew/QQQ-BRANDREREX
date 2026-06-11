@@ -3,6 +3,7 @@ import { ArrowRight, Users, Calendar, Briefcase, CheckCircle2 } from "lucide-rea
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import founderPhoto from "@assets/image_1772621628301.png";
+import { usePageMeta } from "@/hooks/use-page-meta";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 30 },
@@ -11,6 +12,12 @@ const fadeInUp = {
 };
 
 export default function AboutPage() {
+  usePageMeta(
+    "About Branderex | Our Story, Team & Values",
+    "Learn about Branderex — founded by Alex Brandon in 2017, built on a mission to deliver simple, powerful digital solutions. Meet the team behind 4,000+ client projects.",
+    "about Branderex, digital agency story, Alex Brandon founder, web solutions team, agency history"
+  );
+
   return (
     <div className="min-h-screen bg-[#f8f7f5] text-gray-900">
       <section className="pt-32 pb-20 px-6">

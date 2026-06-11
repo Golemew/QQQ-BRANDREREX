@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { trackEvent } from "@/lib/analytics";
+import { usePageMeta } from "@/hooks/use-page-meta";
 import { Code2, Server, Megaphone, ArrowRight, CheckCircle2, Zap, Shield, TrendingUp, Award, Clock, Handshake, Trophy, Star, Medal, Smartphone, Cpu, Video, Mail, Sparkles, Target, BarChart3, Globe2, Calendar, Send } from "lucide-react";
 import { SiWhatsapp, SiMeta, SiGoogleads, SiOpenai, SiGooglemaps, SiTwilio, SiTrustpilot, SiFacebook } from "react-icons/si";
 import { Button } from "@/components/ui/button";
@@ -1475,6 +1476,44 @@ function PortfolioSection() {
 }
 
 export default function Home() {
+  usePageMeta(
+    "Branderex | Full-Handle Marketing, Web Design & SEO Since 2017",
+    "Branderex is a full-service digital agency since 2017. We handle Meta & Google Ads, SEO, web design, email marketing, and social media for businesses ready to grow.",
+    "digital marketing agency, Meta ads, Google ads, SEO, web design, social media management, email marketing, Branderex"
+  );
+
+  useEffect(() => {
+    const script = document.createElement("script");
+    script.type = "application/ld+json";
+    script.id = "jsonld-org";
+    script.text = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Branderex",
+      "url": "https://branderex.com",
+      "logo": "https://branderex.com/favicon.svg",
+      "foundingDate": "2017",
+      "description": "Full-service digital agency offering Meta & Google Ads, SEO, web design, email marketing, and social media management.",
+      "founder": { "@type": "Person", "name": "Alex Brandon" },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+1-929-580-5570",
+        "contactType": "customer service",
+        "email": "marronic833@gmail.com"
+      },
+      "sameAs": [
+        "https://www.facebook.com/branderex",
+        "https://wa.me/19295805570"
+      ]
+    });
+    if (!document.getElementById("jsonld-org")) {
+      document.head.appendChild(script);
+    }
+    return () => {
+      document.getElementById("jsonld-org")?.remove();
+    };
+  }, []);
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Header />

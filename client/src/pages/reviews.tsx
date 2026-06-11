@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Star } from "lucide-react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
+import { usePageMeta } from "@/hooks/use-page-meta";
 
 import review1 from "@assets/image_1772616295279.png";
 import review2 from "@assets/image_1772616320905.png";
@@ -40,6 +41,12 @@ const fadeInUp = {
 };
 
 export default function ReviewsPage() {
+  usePageMeta(
+    "Client Reviews | Real Results from Real Businesses — Branderex",
+    "See what business owners say about working with Branderex. Real client review screenshots covering web design, marketing campaigns, and digital growth results.",
+    "Branderex reviews, client testimonials, digital agency reviews, marketing results, web design reviews"
+  );
+
   return (
     <div className="min-h-screen bg-[#f8f7f5]">
       <section className="pt-32 pb-16 px-6">

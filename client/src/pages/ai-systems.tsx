@@ -1,9 +1,16 @@
 import { motion } from "framer-motion";
+import { usePageMeta } from "@/hooks/use-page-meta";
 import { Cpu, HelpCircle, ArrowLeft } from "lucide-react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 
 export default function AiSystems() {
+  usePageMeta(
+    "AI Systems | Coming Soon — Branderex",
+    "Branderex is engineering AI systems and LLM integrations to bring algorithmic intelligence to your digital ecosystem. Coming soon.",
+    "AI systems, LLM integration, AI digital agency, Branderex AI, artificial intelligence web solutions"
+  );
+
   return (
     <div className="min-h-screen bg-background flex flex-col items-center justify-center p-6 text-center">
       <motion.div

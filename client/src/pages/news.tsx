@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { usePageMeta } from "@/hooks/use-page-meta";
 import { Link } from "wouter";
 import { ArrowLeft, ArrowRight, Calendar, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -322,6 +323,12 @@ function ArticleView({ article, onBack }: { article: typeof articles[0]; onBack:
 }
 
 export default function NewsPage() {
+  usePageMeta(
+    "Articles & News | Digital Marketing & SEO Insights — Branderex",
+    "Stay ahead with Branderex insights on digital marketing, local SEO, Meta & Google Ads, and web development. Practical knowledge for business owners.",
+    "digital marketing blog, SEO tips, Google Ads insights, Meta ads news, local search, Branderex articles"
+  );
+
   const [openArticle, setOpenArticle] = useState<typeof articles[0] | null>(null);
 
   return (

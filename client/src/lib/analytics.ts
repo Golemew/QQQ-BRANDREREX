@@ -19,9 +19,9 @@ function initGA4() {
   script.src = `https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`;
   document.head.appendChild(script);
   window.dataLayer = window.dataLayer || [];
-  window.gtag = function (...args: unknown[]) {
-    window.dataLayer!.push(args);
-  };
+  // GA4 requires the Arguments object in dataLayer — rest params break it
+  // eslint-disable-next-line prefer-rest-params
+  window.gtag = function () { window.dataLayer!.push(arguments); };
   window.gtag("js", new Date());
   window.gtag("config", GA4_ID, { anonymize_ip: true });
 }
