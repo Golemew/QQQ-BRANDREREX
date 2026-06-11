@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { trackEvent } from "@/lib/analytics";
 import { Code2, Server, Megaphone, ArrowRight, CheckCircle2, Zap, Shield, TrendingUp, Award, Clock, Handshake, Trophy, Star, Medal, Smartphone, Cpu, Video, Mail, Sparkles, Target, BarChart3, Globe2, Calendar, Send } from "lucide-react";
-import { SiWhatsapp, SiMeta, SiGoogleads, SiOpenai, SiGooglemaps, SiTwilio } from "react-icons/si";
+import { SiWhatsapp, SiMeta, SiGoogleads, SiOpenai, SiGooglemaps, SiTwilio, SiTrustpilot, SiFacebook } from "react-icons/si";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Link } from "wouter";
@@ -251,14 +251,51 @@ function DesignCustomIcon({ className }: { className?: string }) {
   );
 }
 
+function AdsCustomIcon({ className }: { className?: string }) {
+  return (
+    <svg width="30" height="30" viewBox="0 0 30 30" fill="none" className={className} strokeLinecap="round" strokeLinejoin="round">
+      <rect x="1" y="18" width="4" height="11" rx="1.5" fill="currentColor" opacity="0.5"/>
+      <rect x="7" y="12" width="4" height="17" rx="1.5" fill="currentColor" opacity="0.7"/>
+      <rect x="13" y="6" width="4" height="23" rx="1.5" fill="currentColor" opacity="0.9"/>
+      <rect x="19" y="2" width="4" height="27" rx="1.5" fill="currentColor"/>
+      <polyline points="2,16 8,10 14,5 24,1" stroke="currentColor" strokeWidth="1.8" fill="none" opacity="0.4"/>
+      <circle cx="24" cy="1.5" r="2" fill="currentColor" opacity="0.6"/>
+    </svg>
+  );
+}
+
+function SocialCustomIcon({ className }: { className?: string }) {
+  return (
+    <svg width="30" height="30" viewBox="0 0 30 30" fill="none" className={className} strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="15" cy="6" r="4" stroke="currentColor" strokeWidth="1.8"/>
+      <circle cx="4" cy="22" r="4" stroke="currentColor" strokeWidth="1.8"/>
+      <circle cx="26" cy="22" r="4" stroke="currentColor" strokeWidth="1.8"/>
+      <line x1="11.5" y1="9" x2="6" y2="18.5" stroke="currentColor" strokeWidth="1.5" opacity="0.6"/>
+      <line x1="18.5" y1="9" x2="23" y2="18.5" stroke="currentColor" strokeWidth="1.5" opacity="0.6"/>
+      <line x1="8" y1="22" x2="22" y2="22" stroke="currentColor" strokeWidth="1.5" opacity="0.4"/>
+    </svg>
+  );
+}
+
+function EmailCustomIcon({ className }: { className?: string }) {
+  return (
+    <svg width="30" height="30" viewBox="0 0 30 30" fill="none" className={className} strokeLinecap="round" strokeLinejoin="round">
+      <rect x="1" y="6" width="28" height="19" rx="3" stroke="currentColor" strokeWidth="1.8"/>
+      <polyline points="1,8 15,17 29,8" stroke="currentColor" strokeWidth="1.5" opacity="0.7"/>
+      <line x1="1" y1="25" x2="10" y2="16" stroke="currentColor" strokeWidth="1.2" opacity="0.3"/>
+      <line x1="29" y1="25" x2="20" y2="16" stroke="currentColor" strokeWidth="1.2" opacity="0.3"/>
+    </svg>
+  );
+}
+
 function Solutions() {
   const pillars = [
     {
       icon: MarketingCustomIcon,
-      title: "Marketing Program",
-      subtitle: "Exclusively for your business. Marketing program",
-      description: "Strategic digital marketing campaigns across Meta and Google platforms. Data-driven audience targeting with proven conversion optimization.",
-      features: ["Meta & Google Ads", "Audience Targeting", "Conversion Optimization"],
+      title: "Full-Handle Marketing Program",
+      subtitle: null,
+      description: "We handle your entire marketing stack — Meta & Google Ads, SEO, email campaigns, offer refinement, and funnel optimization. One team, complete coverage, measurable growth.",
+      features: ["Meta & Google Ads", "SEO", "Email Marketing"],
       isPopular: true,
       color: "text-[#8b0000]",
       bgColor: "bg-[#8b0000]/15",
@@ -293,6 +330,32 @@ function Solutions() {
       secondaryCta: null,
     },
     {
+      icon: AdsCustomIcon,
+      title: "Meta & Google Ads",
+      subtitle: null,
+      description: "Paid ad management on Meta and Google — from creative to targeting to budget optimization. We run campaigns that bring real leads, not just clicks.",
+      features: ["Meta Ads", "Google Ads", "A/B Testing"],
+      isPopular: false,
+      color: "text-[#8b0000]",
+      bgColor: "bg-[#8b0000]/15",
+      link: null,
+      cta: { text: "Get Started", href: "#contact" },
+      secondaryCta: null,
+    },
+    {
+      icon: SocialCustomIcon,
+      title: "Social Media Management",
+      subtitle: null,
+      description: "Content planning, consistent posting, and community management across your platforms. We grow your presence and keep your audience engaged.",
+      features: ["Content Planning", "Community Management", "Platform Growth"],
+      isPopular: false,
+      color: "text-[#8b0000]",
+      bgColor: "bg-[#8b0000]/15",
+      link: null,
+      cta: { text: "Get Started", href: "#contact" },
+      secondaryCta: null,
+    },
+    {
       icon: AppsCustomIcon,
       title: "Custom System & Mobile Apps Development",
       subtitle: null,
@@ -319,18 +382,18 @@ function Solutions() {
       secondaryCta: null,
     },
     {
-      icon: DesignCustomIcon,
-      title: "Design and Content Development",
+      icon: EmailCustomIcon,
+      title: "Email Marketing",
       subtitle: null,
-      description: "Professional logo design and consistent branded content for your social channels, ads, and website — built to attract and convert.",
-      features: ["Logo Design", "Social Content", "Brand Identity"],
+      description: "Targeted email campaigns, automated sequences, and list growth strategies that nurture leads and turn one-time buyers into loyal repeat clients.",
+      features: ["Campaign Automation", "List Growth", "Retention"],
       isPopular: false,
       color: "text-[#8b0000]",
       bgColor: "bg-[#8b0000]/15",
       link: null,
       cta: { text: "Get Started", href: "#contact" },
       secondaryCta: null,
-    }
+    },
   ];
 
   return (
@@ -842,6 +905,43 @@ function Footer() {
           <p className="text-sm text-muted-foreground" data-testid="text-copyright">
             &copy; {new Date().getFullYear()} Branderex. All rights reserved.
           </p>
+          <div className="flex items-center justify-center gap-5 mt-3">
+            <a
+              href="https://www.trustpilot.com/review/branderex.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 text-muted-foreground/40 hover:text-muted-foreground transition-colors"
+              aria-label="Trustpilot reviews"
+              data-testid="link-trustpilot"
+            >
+              <SiTrustpilot className="w-4 h-4" />
+              <span className="text-xs font-medium">Trustpilot</span>
+            </a>
+            <a
+              href="https://clutch.co/profile/branderex"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 text-muted-foreground/40 hover:text-muted-foreground transition-colors"
+              aria-label="Clutch profile"
+              data-testid="link-clutch"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 4.5a7.5 7.5 0 1 1 0 15A7.5 7.5 0 0 1 12 4.5zm0 3a4.5 4.5 0 1 0 3.536 7.285l-2.122-2.121A1.5 1.5 0 1 1 12 10.5a1.5 1.5 0 0 1 1.06.44l2.122-2.122A4.481 4.481 0 0 0 12 7.5z"/>
+              </svg>
+              <span className="text-xs font-medium">Clutch</span>
+            </a>
+            <a
+              href="https://www.facebook.com/branderex/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 text-muted-foreground/40 hover:text-muted-foreground transition-colors"
+              aria-label="Facebook page"
+              data-testid="link-facebook-footer"
+            >
+              <SiFacebook className="w-4 h-4" />
+              <span className="text-xs font-medium">Facebook</span>
+            </a>
+          </div>
         </div>
       </div>
     </footer>
